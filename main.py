@@ -863,18 +863,21 @@ def main() -> None:
         f"Menjalankan QA {qa_number} | {embedder_key} | {prompt_key} | {MODALITIES[modality]}"
     )
 
-    run = run_demo(
-        qa_number=qa_number,
-        qa_total=total,
-        qa_item=qa_item,
-        embedder_key=embedder_key,
-        prompt_key=prompt_key,
-        modality=modality,
-    )
+    try:
+        run = run_demo(
+            qa_number=qa_number,
+            qa_total=total,
+            qa_item=qa_item,
+            embedder_key=embedder_key,
+            prompt_key=prompt_key,
+            modality=modality,
+        )
 
-    print_report(run)
+        print_report(run)
 
-    md_path, json_path = save_outputs(run)
+        md_path, json_path = save_outputs(run)
+    finally:
+        DOCUMENT_NAME_CACHE.unlink(missing_ok=True)
 
     rule("FILE KELUARAN")
     print(f"  Laporan Markdown : {md_path}")
